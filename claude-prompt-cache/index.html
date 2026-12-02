@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude prompt caching: the one-hour cache cheat sheet</title>
+  <meta name="description" content="When to keep Claude&#39;s 5-minute prompt cache, when to switch to the 1-hour one, and the one line that does it. For anyone calling the Claude API.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/claude-prompt-cache/">
+  <meta property="og:title" content="Claude prompt caching: the one-hour cache cheat sheet">
+  <meta property="og:description" content="When to keep Claude&#39;s 5-minute prompt cache, when to switch to the 1-hour one, and the one line that does it. For anyone calling the Claude API.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/claude-prompt-cache/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Claude prompt caching: the one-hour cache cheat sheet</h1>
+    <p>When to keep Claude&#39;s 5-minute prompt cache, when to switch to the 1-hour one, and the one line that does it. For anyone calling the Claude API.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Open the Claude API docs page &quot;Prompt caching&quot; and your own code that calls the Messages API.
+</li>
+<li>On the block you already cache, add the ttl to cache_control: <code>{ &quot;type&quot;: &quot;ephemeral&quot;, &quot;ttl&quot;: &quot;1h&quot; }</code>
+</li>
+<li>Send two requests more than five minutes apart and check <code class="whole">cache_read_input_tokens</code> in the second response.
+</li></ol>
+</section>
+<section>
+<h2>What it is</h2>
+<p>Prompt caching lets Claude skip re-reading the start of your prompt: the tools, the system prompt and the messages, up to the block marked with cache_control. By default a cache entry lives 5 minutes, and every time it is used the 5 minutes start again at no extra cost. If nothing uses it for 5 minutes, it is gone, and the next request writes it again at the write price.</p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>A Claude API key and a prompt that is long enough to cache: 512 tokens or more on Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 (other models need more; the docs list them).
+</li>
+<li>What it costs: a 5-minute write is 1.25 times the base input price, a 1-hour write is 2 times, and a cache hit is 0.1 times (0.05 times on Opus 5.5 and Sonnet 5.5).
+</li>
+<li>On Claude Sonnet 5.5, per million tokens: input $2, 5-minute write $2.50, 1-hour write $4, hit $0.10.
+</li></ul>
+</section>
+<section>
+<h2>Step 1: Find your gaps</h2>
+<p>Look at how long people (or your agent) pause between requests on the same prompt. That gap decides which cache you want.</p>
+</section>
+<section>
+<h2>Step 2: Pick the lifetime</h2>
+<ul>
+<li>Requests come more often than every 5 minutes: keep the default 5-minute cache. It refreshes for free each time it is used.
+</li>
+<li>Requests come less often than every 5 minutes but more often than every hour (a user reading a long answer, an agent side task that runs longer than 5 minutes): use the 1-hour cache.
+</li>
+<li>Gaps longer than an hour: the cache will not survive either way.
+</li></ul>
+</section>
+<section>
+<h2>Step 3: Set the one line</h2>
+<p>Add the ttl to the cache_control on the block you cache:</p>
+<p><code>&quot;cache_control&quot;: { &quot;type&quot;: &quot;ephemeral&quot;, &quot;ttl&quot;: &quot;1h&quot; }</code></p>
+<p>If you mix both lifetimes in one request, the 1-hour entries must come before the 5-minute ones.</p>
+</section>
+<section>
+<h2>Step 4: Check it worked</h2>
+<p>In the response usage, <code class="whole">cache_creation_input_tokens</code> is what was written and <code class="whole">cache_read_input_tokens</code> is what was read from the cache. If both are 0, nothing was cached (usually the prompt is under the minimum length).</p>
+</section>
+<section class="card">
+<h2>Try these</h2>
+<ul>
+<li><code class="whole">&quot;cache_control&quot;: { &quot;type&quot;: &quot;ephemeral&quot; }</code> (the default, 5 minutes)
+</li>
+<li><code>&quot;cache_control&quot;: { &quot;type&quot;: &quot;ephemeral&quot;, &quot;ttl&quot;: &quot;1h&quot; }</code> (one hour)
+</li>
+<li><code class="whole">cache_read_input_tokens</code> (look for it in every response's usage)
+</li>
+<li><code class="whole">cache_creation_input_tokens</code> (a write happened: expected on the first request, a warning sign later)
+</li>
+<li>A long chat where people read for a while: on the last message so far, <code>&quot;cache_control&quot;: { &quot;type&quot;: &quot;ephemeral&quot;, &quot;ttl&quot;: &quot;1h&quot; }</code>
+</li>
+<li>A busy bot answering every few seconds: keep <code class="whole">&quot;cache_control&quot;: { &quot;type&quot;: &quot;ephemeral&quot; }</code>
+</li>
+<li>Check a reply in your logs: <code class="whole">usage.cache_read_input_tokens &gt; 0</code> means it was a cache hit
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>A cache entry counts its 5 minutes from the start of the request that wrote or read it, so a long streamed answer uses up part of the time.
+</li>
+<li>Prompts under the minimum length are processed without caching and no error is returned.
+</li>
+<li>To undo it, remove &quot;ttl&quot;: &quot;1h&quot; from cache_control and the cache goes back to 5 minutes.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>Prompt caching (Claude API docs): <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">https://platform.claude.com/docs/en/build-with-claude/prompt-caching</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="claude-prompt-cache-guide.pdf" download>claude-prompt-cache-guide.pdf</a> <span class="muted">275 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
