@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedGemma 2: where to get it, what each size runs on, and what it can&#39;t do</title>
+  <meta name="description" content="Google&#39;s open medical AI model, for developers building health apps that keep patient data on their own laptop, phone or hospital server. Not a doctor, and not an app for checking your own symptoms.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/medgemma-2/">
+  <meta property="og:title" content="MedGemma 2: where to get it, what each size runs on, and what it can&#39;t do">
+  <meta property="og:description" content="Google&#39;s open medical AI model, for developers building health apps that keep patient data on their own laptop, phone or hospital server. Not a doctor, and not an app for checking your own symptoms.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/medgemma-2/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>MedGemma 2: where to get it, what each size runs on, and what it can&#39;t do</h1>
+    <p>Google&#39;s open medical AI model, for developers building health apps that keep patient data on their own laptop, phone or hospital server. Not a doctor, and not an app for checking your own symptoms.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Make a free Hugging Face account, open google/medgemma-2-E4B-it, and accept Google's Health AI Developer Foundations terms to unlock the files.
+</li>
+<li>On a 24 GB+ GPU or a 24 GB+ MacBook Pro, install Transformers: <code class="whole">pip install -U transformers accelerate</code>.
+</li>
+<li>Load it with the two lines on the model card (below, under Try these), and test it only on made-up or de-identified data.
+</li></ol>
+</section>
+<section>
+<h2>What it is</h2>
+<p>On 3 Dec 2026 Google released MedGemma 2, its open model for health AI developers, built on Gemma 4. It works with 2D medical images (radiology, dermatology, ophthalmology, pathology), clinical notes and FHIR records, and clinical audio on the small size. It can call tools: query a patient's records, write code for a clinical score, and cite the guideline or paper it used, so a clinician can check the answer.</p>
+<p>The point for privacy: because it is open, developers can run it where the data already lives, on a hospital server, a private cloud, a laptop or a phone, and the small size can run entirely offline.</p>
+</section>
+<section>
+<h2>What each size runs on</h2>
+<ul>
+<li>MedGemma 2 26B MoE (26B parameters, about 4B active per token): built for hospital servers, private cloud and local hosting. Google says it runs on one 80 GB+ GPU, like an NVIDIA RTX PRO 6000, H100 or A100 (about 58 GB of memory).
+</li>
+<li>MedGemma 2 E4B (16-bit): for offline workstations and fine-tuning. One 24 GB GPU (NVIDIA L4 or RTX 4090) or a 24 GB+ MacBook Pro (about 18 GB of memory).
+</li>
+<li>MedGemma 2 E4B, 4-bit (.litertlm, for LiteRT-LM): phones, tablets and desktops with 12 GB+ of memory, like a Pixel 11 Pro or Samsung Galaxy S26, on CPU, GPU or Pixel TPU (about 4 to 5 GB of memory). Fully offline.
+</li></ul>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>A Hugging Face account, and Google's terms accepted on the model page (the files are gated; the model card is public).
+</li>
+<li>The hardware for the size you pick (above). On a phone, Google's pre-converted .litertlm checkpoints and its LiteRT-LM tutorials.
+</li>
+<li>Also on Ollama, llama.cpp, Unsloth, MLX and vLLM, and in Model Garden on Google Cloud.
+</li>
+<li>Only test data at first: made-up or de-identified records, never a real patient's data in a prototype.
+</li></ul>
+</section>
+<section>
+<h2>Step 1: Pick the size</h2>
+<ul>
+<li>Building a mobile or offline app: E4B, 4-bit, with LiteRT-LM.
+</li>
+<li>Prototyping on your own machine: E4B, 16-bit (a 24 GB GPU or a 24 GB+ MacBook Pro).
+</li>
+<li>Multi-step reasoning and tool use for many users at once: 26B MoE on an 80 GB GPU.
+</li></ul>
+</section>
+<section>
+<h2>Step 2: Get the weights</h2>
+<ul>
+<li>Hugging Face: google/medgemma-2-E4B-it or google/medgemma-2-26B-A4B-it, after accepting the terms.
+</li>
+<li>Google Cloud customers: MedGemma 2 in Model Garden on the Gemini platform, inside your own VPC.
+</li></ul>
+</section>
+<section>
+<h2>Step 3: Validate before anything real</h2>
+<ul>
+<li>Google says MedGemma isn't clinical-grade: adapt it, fine-tune it on your own data and measure it for your exact use before any production use.
+</li>
+<li>Run any code or database query it writes in a sandbox you control.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these</h2>
+<ul>
+<li><code class="whole">pip install -U transformers accelerate</code>
+</li>
+<li><code>AutoModelForMultimodalLM.from_pretrained(&quot;google/medgemma-2-E4B-it&quot;, device_map=&quot;auto&quot;)</code>
+</li>
+<li><code>Summarise this de-identified discharge note in five bullet points: &lt;note&gt;</code>
+</li>
+<li><code>Using only the guideline text below, answer and quote the passage you used: &lt;guideline&gt; &lt;question&gt;</code>
+</li>
+<li><code>Extract the lab values from this de-identified report as JSON: &lt;report&gt;</code>
+</li>
+<li><code>Describe the findings in this sample chest X-ray from a public research dataset</code>
+</li></ul>
+</section>
+<section>
+<h2>What it can't do</h2>
+<ul>
+<li>It is not a doctor. Google: its outputs &quot;are not intended to directly inform clinical diagnosis, patient management decisions, treatment recommendations&quot;, and every output needs independent checking.
+</li>
+<li>It is not an app for patients. It is a starting point for developers, who must validate, adapt and change it for their own use.
+</li>
+<li>It does not record or listen: the small size only transcribes audio a developer gives it, with no live microphone or ambient listening.
+</li>
+<li>Benchmarks are a baseline, not proof that it is safe for any given medical use.
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>The files are gated: nothing downloads until you accept the terms on Hugging Face.
+</li>
+<li>The 4-bit phone build needs a 12 GB+ device; older phones won't run it.
+</li>
+<li>Offline keeps the data on the device, but your app still needs the same privacy and consent rules as any health app.
+</li>
+<li>Undo: delete the downloaded model files from your Hugging Face cache folder and <code class="whole">pip uninstall transformers accelerate</code>; nothing else is installed.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>Google's post: <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/">https://blog.google/innovation-and-ai/technology/health/medgemma-2/</a>
+</li>
+<li>Google Research post: <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/">https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/</a>
+</li>
+<li>Developer page: <a href="https://developers.google.com/health-ai-developer-foundations/medgemma">https://developers.google.com/health-ai-developer-foundations/medgemma</a>
+</li>
+<li>Model card (E4B): <a href="https://huggingface.co/google/medgemma-2-E4B-it">https://huggingface.co/google/medgemma-2-E4B-it</a>
+</li>
+<li>Model card (26B MoE): <a href="https://huggingface.co/google/medgemma-2-26B-A4B-it">https://huggingface.co/google/medgemma-2-26B-A4B-it</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="medgemma-2-guide.pdf" download>medgemma-2-guide.pdf</a> <span class="muted">328 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
