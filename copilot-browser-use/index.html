@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copilot Browser Use: the setup</title>
+  <meta name="description" content="Let GitHub Copilot in VS Code use your own Chrome or Edge, signed in, to open your app, click through it and take screenshots. For anyone who builds web apps in VS Code.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/copilot-browser-use/">
+  <meta property="og:title" content="Copilot Browser Use: the setup">
+  <meta property="og:description" content="Let GitHub Copilot in VS Code use your own Chrome or Edge, signed in, to open your app, click through it and take screenshots. For anyone who builds web apps in VS Code.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/copilot-browser-use/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Copilot Browser Use: the setup</h1>
+    <p>Let GitHub Copilot in VS Code use your own Chrome or Edge, signed in, to open your app, click through it and take screenshots. For anyone who builds web apps in VS Code.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Update VS Code to the latest version (Browser Use came in the November 2026 releases, v1.145 to v1.148).
+</li>
+<li>Install the GitHub Copilot browser extension in Chrome or Edge, and make sure Node.js 22 or later is on your PATH.
+</li>
+<li>In VS Code settings, enable <code class="whole">chat.agentHost.browserUse.enabled</code>, then restart VS Code.
+</li></ol>
+</section>
+<section>
+<h2>What it is</h2>
+<p>Browser Use is a preview feature of GitHub Copilot in VS Code. It lets Copilot work directly in your default Chrome or Edge browser, including the sessions you are already signed in to. You ask in Copilot Chat, for example &quot;open my app at localhost:3000 and capture a screenshot&quot;, and Copilot opens an agent tab, does it, and brings the screenshot back into the chat.</p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>VS Code with GitHub Copilot, signed in. Browser Use uses your Copilot plan; GitHub's changelog names no separate price for it.
+</li>
+<li>Chrome or Edge as your default browser.
+</li>
+<li>Node.js 22 or later on your PATH: <code class="whole">node --version</code> should print v22 or higher.
+</li>
+<li>It is in preview: expect changes.
+</li></ul>
+</section>
+<section>
+<h2>Step 1: Install the browser extension</h2>
+<ul>
+<li>Open the GitHub Copilot extension page in the Chrome Web Store (link below) and add it to Chrome or Edge.
+</li></ul>
+</section>
+<section>
+<h2>Step 2: Check Node.js</h2>
+<ul>
+<li>Run <code class="whole">node --version</code> in a terminal. Under v22, install the current LTS from nodejs.org, then open a new terminal.
+</li></ul>
+</section>
+<section>
+<h2>Step 3: Turn on the setting and restart</h2>
+<ul>
+<li>In VS Code, open Settings, search for <code class="whole">chat.agentHost.browserUse.enabled</code> and tick it.
+</li>
+<li>Restart VS Code.
+</li></ul>
+</section>
+<section>
+<h2>Step 4: Enable the plugin in a local Copilot session</h2>
+<ul>
+<li>In a local Copilot harness session, type <code class="whole">/plugin enable browser-use</code>.
+</li>
+<li>When Copilot asks for access to a site, approve it. Do sign-ins and sensitive steps yourself.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these</h2>
+<ul>
+<li><code class="whole">Open my app at localhost:3000 and capture a screenshot</code>
+</li>
+<li><code>Open localhost:3000 and check that every link in the top navigation opens a page</code>
+</li>
+<li><code>Open my app at localhost:5173, sign-in is done, and screenshot the dashboard</code>
+</li>
+<li><code>Click through the sign-up form on localhost:3000 with test data and tell me what breaks</code>
+</li>
+<li><code>Capture a screenshot of localhost:3000 at phone width and at desktop width</code>
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>Preview: it can change or move.
+</li>
+<li>It uses your real, signed-in browser: approve only the sites you mean, and finish sign-ins, payments and other sensitive steps yourself, as GitHub says.
+</li>
+<li>To undo it: untick <code class="whole">chat.agentHost.browserUse.enabled</code>, restart VS Code, and remove the browser extension.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>GitHub Changelog, Copilot in VS Code, November 2026 releases: <a href="https://github.blog/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/">https://github.blog/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/</a>
+</li>
+<li>GitHub Copilot browser extension: <a href="https://chromewebstore.google.com/detail/github-copilot/hblomdgalaelcilcdepgohfcogjiijhe">https://chromewebstore.google.com/detail/github-copilot/hblomdgalaelcilcdepgohfcogjiijhe</a>
+</li>
+<li>VS Code release notes: <a href="https://code.visualstudio.com/updates/v1_148">https://code.visualstudio.com/updates/v1_148</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="copilot-browser-use-guide.pdf" download>copilot-browser-use-guide.pdf</a> <span class="muted">316 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
