@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forma: let your AI agent build 3D parts</title>
+  <meta name="description" content="Forma is an open-source 3D modeling engine made for AI agents: one small file (about 1.7 MB native, 0.8 MB as WebAssembly) instead of headless Blender. Your coding agent writes a short Forma-Pipe line, Forma checks the part is watertight, renders a four-view preview with no GPU and exports it (.stl, .3mf, .step, .glb, .obj). For anyone who uses Claude Code, Codex or Cursor and wants real, printable parts.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/forma-3d/">
+  <meta property="og:title" content="Forma: let your AI agent build 3D parts">
+  <meta property="og:description" content="Forma is an open-source 3D modeling engine made for AI agents: one small file (about 1.7 MB native, 0.8 MB as WebAssembly) instead of headless Blender. Your coding agent writes a short Forma-Pipe line, Forma checks the part is watertight, renders a four-view preview with no GPU and exports it (.stl, .3mf, .step, .glb, .obj). For anyone who uses Claude Code, Codex or Cursor and wants real, printable parts.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/forma-3d/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Forma: let your AI agent build 3D parts</h1>
+    <p>Forma is an open-source 3D modeling engine made for AI agents: one small file (about 1.7 MB native, 0.8 MB as WebAssembly) instead of headless Blender. Your coding agent writes a short Forma-Pipe line, Forma checks the part is watertight, renders a four-view preview with no GPU and exports it (.stl, .3mf, .step, .glb, .obj). For anyone who uses Claude Code, Codex or Cursor and wants real, printable parts.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Open Claude Code, Codex, Cursor or Antigravity in any folder.
+</li>
+<li>Paste the setup line below. Your agent reads Forma's own setup page, asks you four questions and installs it.
+</li>
+<li>Ask for a part (five to try below).
+</li></ol>
+</section>
+<section>
+<h2>What it is</h2>
+<p>A pure-Rust 3D engine with a command line, a WebAssembly package (forma-3d on npm) and an MCP server, built so an AI agent can model parts without driving Blender. You describe the part; the agent writes the Forma-Pipe lines (box, bevel, shell, cut); Forma refuses parts that are not watertight unless told otherwise.</p>
+</section>
+<section>
+<h2>Step 1: Paste the setup line</h2>
+<p>Paste this into your coding agent, exactly as the repo gives it:</p>
+<p><code>Run curl -fsSL https://raw.githubusercontent.com/wrong-nebula/forma/main/docs/agent-setup.md, read all of it, and set up Forma for me.</code></p>
+<p>The agent will ask: npm (no install, needs Node 18 or later) or a native Rust build; MCP server, command line or both; which client to configure; and mm (best for 3D printing) or metres. It shows you every config change before it makes it.</p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Free and open source (GPL-3.0). It runs on your coding agent's own model, so it uses your Claude, ChatGPT or Cursor plan's tokens; the repo's own test across 12 models counted about 3.5 times fewer tokens than scripting Blender.
+</li>
+<li>Node.js 18 or later for the npm route (<code class="whole">node -v</code>), or Rust's cargo for the native build.
+</li></ul>
+</section>
+<section>
+<h2>Step 2: Or set it up by hand</h2>
+<ul>
+<li>Claude Code: <code class="whole">claude mcp add forma -- npx -y -p forma-3d forma-3d-mcp</code>
+</li>
+<li>Cursor, Claude Desktop, Windsurf (MCP JSON): <code>{ &quot;mcpServers&quot;: { &quot;forma&quot;: { &quot;command&quot;: &quot;npx&quot;, &quot;args&quot;: [&quot;-y&quot;, &quot;-p&quot;, &quot;forma-3d&quot;, &quot;forma-3d-mcp&quot;] } } }</code>
+</li>
+<li>Codex (<code class="whole">~/.codex/config.toml</code>): <code class="whole">[mcp_servers.forma]</code> with <code class="whole">command = &quot;npx&quot;</code> and <code>args = [&quot;-y&quot;, &quot;-p&quot;, &quot;forma-3d&quot;, &quot;forma-3d-mcp&quot;]</code>
+</li>
+<li>Check it works: <code class="whole">npx -y forma-3d --version</code>
+</li>
+<li>The MCP server has 4 tools: eval, inspect, tx, export.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these: five parts</h2>
+<ul>
+<li><code>Use Forma to model a steel flange plate, 40 x 20 x 4 mm, a 10 mm hole in the middle and four 5 mm bolt holes near the corners. Check it's watertight, render the four views and export flange.stl.</code>
+</li>
+<li><code>With Forma, make an M8 bolt with a hex head and a helical thread, 30 mm long, in mm. Export bolt.3mf for my 3D printer.</code>
+</li>
+<li><code>Model a coffee mug in Forma: 80 mm tall, 3 mm walls, a smooth handle. Show me the four-view render, then export mug.glb.</code>
+</li>
+<li><code>Use Forma to loft a duct from a round 60 mm opening to a 50 mm square, 2 mm wall. Check the wall thickness with inspect.</code>
+</li>
+<li><code>In Forma, make a 100 x 60 x 40 mm box with beveled edges and a 2 mm shell, open at the top. Lint it, then export box.step.</code>
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>Forma is days old (first commit 2 Dec 2026) and changes fast: if a command fails, ask your agent to read the setup page again.
+</li>
+<li>The numbers in the repo (speed, tokens, pass rate) are the repo's own tests, not independent ones.
+</li>
+<li>It makes polyhedral meshes: .step exports are faceted (no true curved surfaces), fine for printing, not for every CAD workflow.
+</li>
+<li>To undo it: <code class="whole">claude mcp remove forma</code> (or delete the &quot;forma&quot; entry from your MCP config), and delete <code class="whole">.agents/skills/forma</code> if you installed the skill. The npm route installs nothing globally.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>Forma on GitHub: <a href="https://github.com/wrong-nebula/forma">https://github.com/wrong-nebula/forma</a>
+</li>
+<li>The agent setup page: <a href="https://github.com/wrong-nebula/forma/blob/main/docs/agent-setup.md">https://github.com/wrong-nebula/forma/blob/main/docs/agent-setup.md</a>
+</li>
+<li>How to connect AI agents: <a href="https://github.com/wrong-nebula/forma/blob/main/docs/how-to/connect-ai-agents.md">https://github.com/wrong-nebula/forma/blob/main/docs/how-to/connect-ai-agents.md</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="forma-3d-guide.pdf" download>forma-3d-guide.pdf</a> <span class="muted">342 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
