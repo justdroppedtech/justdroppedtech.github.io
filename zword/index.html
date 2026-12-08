@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zword: the two-line setup and six questions to ask your agent</title>
+  <meta name="description" content="Zword is a free, open-source (Apache-2.0) reverse engineering engine built for AI agents. It reads executables, libraries, firmware and app packages, finds their functions and decompiles the machine code to readable C. Every answer says what was read directly from the file and what was inferred. For anyone who uses Claude Code, Claude Desktop or Cursor, on Linux, macOS or Windows. Use it on programs you own or are allowed to analyse.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/zword/">
+  <meta property="og:title" content="Zword: the two-line setup and six questions to ask your agent">
+  <meta property="og:description" content="Zword is a free, open-source (Apache-2.0) reverse engineering engine built for AI agents. It reads executables, libraries, firmware and app packages, finds their functions and decompiles the machine code to readable C. Every answer says what was read directly from the file and what was inferred. For anyone who uses Claude Code, Claude Desktop or Cursor, on Linux, macOS or Windows. Use it on programs you own or are allowed to analyse.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/zword/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Zword: the two-line setup and six questions to ask your agent</h1>
+    <p>Zword is a free, open-source (Apache-2.0) reverse engineering engine built for AI agents. It reads executables, libraries, firmware and app packages, finds their functions and decompiles the machine code to readable C. Every answer says what was read directly from the file and what was inferred. For anyone who uses Claude Code, Claude Desktop or Cursor, on Linux, macOS or Windows. Use it on programs you own or are allowed to analyse.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Get it: <code class="whole">git clone https://github.com/sai2fast/zword.git</code>, then <code class="whole">cd zword</code> (needs git and Rust 1.98 or newer).
+</li>
+<li>Build it and connect your agents: <code class="whole">cargo install --locked --path . --bin zword --bin zword-mcp</code>, then <code class="whole">zword-mcp setup</code> (adds Zword to Claude Code, Claude Desktop and Cursor).
+</li>
+<li>Ask your agent: &quot;What does the function that calls CreateFileW in app.exe do?&quot;
+</li></ol>
+</section>
+<section>
+<h2>What it is</h2>
+<p>Two programs with no runtime to install: <code class="whole">zword</code> for the terminal and scripts, and <code class="whole">zword-mcp</code>, an MCP server that many agents can</p>
+<p>share at once. <code class="whole">zword-mcp setup</code> finds the MCP clients on your machine, creates a store (<code class="whole">~/zword/store</code>) and a samples folder</p>
+<p>(<code class="whole">~/zword/samples</code>), and registers Zword with each client. It never touches the network, backs up any file it changes, and</p>
+<p><code class="whole">--print</code> previews the changes without writing anything. On the repo's own test of eight binaries, Zword decompiled every function</p>
+<p>in 61 seconds; Ghidra 12.2 took 39 minutes on the same machine, one CPU core each.</p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Rust 1.98 or newer and a C linker. On Windows, the Visual Studio C++ Build Tools or MinGW-w64.
+</li>
+<li>Prebuilt archives for Linux, Windows and macOS are listed in docs/install.md, if you'd rather not build.
+</li>
+<li>Cost: Zword is free. The questions are answered by your own agent, so they use your own plan or API credits for that tool.
+</li></ul>
+</section>
+<section>
+<h2>Step 1: Put the program in the samples folder</h2>
+<p>Copy the binary you want to understand into <code class="whole">~/zword/samples</code> (Zword imports from there).</p>
+</section>
+<section>
+<h2>Step 2: Ask in plain words</h2>
+<p>Your agent picks the right tool (find, decompile, callers, strings, diffs). Answers come back in pages, so even huge functions fit.</p>
+</section>
+<section>
+<h2>Step 3: Check what was inferred</h2>
+<p>Each answer marks what came straight from the file and what was inferred, and each function says <code class="whole">complete</code> or <code class="whole">partial</code>. Ask for</p>
+<p><code class="whole">&quot;detail&quot;:&quot;full&quot;</code> when you want the evidence behind it.</p>
+</section>
+<section class="card">
+<h2>Try these</h2>
+<ul>
+<li><code class="whole">Where is the function CreateFileW in app.exe, and is it exported?</code>
+</li>
+<li><code class="whole">Decompile main in app.exe and explain what it does in plain words.</code>
+</li>
+<li><code class="whole">Who calls CreateFileW in app.exe, and what does each caller do?</code>
+</li>
+<li><code class="whole">Which code uses the string &quot;usage:&quot; in app.exe?</code>
+</li>
+<li><code class="whole">What changed between app-1.0.exe and app-1.1.exe?</code>
+</li>
+<li><code class="whole">List the C++ classes in app.exe, then read the class CShellView.</code>
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>New: the repo was published on 7 Dec 2026, so expect changes.
+</li>
+<li>An inferred answer is a guess with evidence, not a fact: check the parts marked as inferred.
+</li>
+<li>To undo it: run <code class="whole">cargo install --list</code> to find the package that installed <code class="whole">zword</code> and <code class="whole">zword-mcp</code>, then <code class="whole">cargo uninstall &lt;that name&gt;</code>; remove the Zword entry from each MCP client, and delete <code class="whole">~/zword</code> and the <code class="whole">zword</code> folder you cloned.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>The repo and README: <a href="https://github.com/sai2fast/zword">https://github.com/sai2fast/zword</a>
+</li>
+<li>Install options: <a href="https://github.com/sai2fast/zword/blob/main/docs/install.md">https://github.com/sai2fast/zword/blob/main/docs/install.md</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="zword-guide.pdf" download>zword-guide.pdf</a> <span class="muted">322 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
