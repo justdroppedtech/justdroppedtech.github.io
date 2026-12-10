@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Office files in the GitHub Copilot app: setup steps and six prompts</title>
+  <meta name="description" content="Open a Word, Excel or PowerPoint file right inside the GitHub Copilot app, edit it next to your chat, and (with the right license) ask Copilot to change it for you. For anyone on a Copilot plan with a Microsoft account.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/copilot-office/">
+  <meta property="og:title" content="Office files in the GitHub Copilot app: setup steps and six prompts">
+  <meta property="og:description" content="Open a Word, Excel or PowerPoint file right inside the GitHub Copilot app, edit it next to your chat, and (with the right license) ask Copilot to change it for you. For anyone on a Copilot plan with a Microsoft account.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/copilot-office/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Office files in the GitHub Copilot app: setup steps and six prompts</h1>
+    <p>Open a Word, Excel or PowerPoint file right inside the GitHub Copilot app, edit it next to your chat, and (with the right license) ask Copilot to change it for you. For anyone on a Copilot plan with a Microsoft account.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Open the GitHub Copilot app and go to Accounts &gt; Sign in with Microsoft.
+</li>
+<li>Ask Copilot to open a file that lives in your OneDrive or SharePoint.
+</li>
+<li>The file opens in a canvas beside your conversation: edit it yourself, or ask Copilot to make the change.
+</li></ol>
+</section>
+<section>
+<h2>What it is</h2>
+<p>On 9 Dec 2026 GitHub added Word, Excel and PowerPoint files to the GitHub Copilot app. GitHub says you can now work with these files without leaving the app: the file opens in a canvas alongside your conversation, where you can review and edit it yourself or ask Copilot to make changes. You can also work on the same file with others and see their changes in real time. It is in public preview.</p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>The GitHub Copilot app is available for all Copilot plans (GitHub Docs).
+</li>
+<li>Office files are on by default for Copilot for Individuals plans, and off by default for Copilot for Business and Copilot for Enterprise while in public preview: ask your admin.
+</li>
+<li>Files must live in OneDrive or SharePoint. Canvases don't open local files; new files are saved in OneDrive.
+</li>
+<li>To have Copilot create or edit files for you, you need a paid Microsoft 365 Copilot license. Without it you can still open a file and edit it yourself in the canvas.
+</li></ul>
+</section>
+<section>
+<h2>Step 1: Sign in with Microsoft</h2>
+<ul>
+<li>In the GitHub Copilot app, open Accounts &gt; Sign in with Microsoft and connect your account.
+</li></ul>
+</section>
+<section>
+<h2>Step 2: Open a file</h2>
+<ul>
+<li>Ask for it by name, for example &quot;Open the Q3 planning workbook from my OneDrive&quot;.
+</li>
+<li>A local file? The app offers to upload a separate copy to OneDrive; your original stays unchanged. Uploads are limited to 12 MiB for now.
+</li></ul>
+</section>
+<section>
+<h2>Step 3: Edit, or ask Copilot to</h2>
+<ul>
+<li>Click into the canvas and change things yourself, or describe the change in the chat.
+</li>
+<li>With a Microsoft 365 Copilot license, the app hands the task to a Microsoft 365 Copilot agent, which writes it into the file.
+</li></ul>
+</section>
+<section>
+<h2>Step 4: Undo if needed</h2>
+<ul>
+<li>Ask Copilot in the chat to reverse a change, use Office's Undo when it's there, or restore an earlier version from OneDrive or SharePoint version history.
+</li>
+<li>To turn it off, sign out of your Microsoft account under Accounts in the app; on a Business or Enterprise plan your admin can leave it disabled.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these</h2>
+<ul>
+<li><code class="whole">Open the Q3 planning workbook from my OneDrive</code> (open a file)
+</li>
+<li><code>Create an Excel workbook to track a project budget. Include columns for category, budget, actual spending, and the remaining amount. Add formulas to calculate the remaining amount.</code> (a new workbook)
+</li>
+<li><code>Add a totals row to this workbook. Keep the existing formulas and formatting.</code> (a small change)
+</li>
+<li><code class="whole">Update this sheet with last week's numbers and keep the charts linked</code> (a weekly refresh)
+</li>
+<li><code class="whole">Turn this document into a five-slide PowerPoint summary</code> (Word to slides)
+</li>
+<li><code class="whole">Tighten the wording in section 2 of this document, keep the headings</code> (an edit in Word)
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>The handoff to Microsoft 365 includes your earlier conversation and tool context. Start a new conversation for an Office task when earlier content shouldn't be shared with Microsoft 365.
+</li>
+<li>Check the numbers Copilot writes before you send the file on.
+</li>
+<li>It's a public preview, so things may change.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>GitHub changelog: <a href="https://github.blog/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/">https://github.blog/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/</a>
+</li>
+<li>GitHub Docs: <a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files">https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="copilot-office-guide.pdf" download>copilot-office-guide.pdf</a> <span class="muted">289 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
