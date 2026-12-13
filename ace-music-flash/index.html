@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACE Music V1 Flash: the install steps and five prompts to start with</title>
+  <meta name="description" content="ACE Music V1 Flash is a free, open-source AI music model from ACE Music. It writes a whole song, sung or instrumental, from a short description and your own lyrics if you have some, and it runs on your own computer. You hear the song while the rest of it is still being written.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/ace-music-flash/">
+  <meta property="og:title" content="ACE Music V1 Flash: the install steps and five prompts to start with">
+  <meta property="og:description" content="ACE Music V1 Flash is a free, open-source AI music model from ACE Music. It writes a whole song, sung or instrumental, from a short description and your own lyrics if you have some, and it runs on your own computer. You hear the song while the rest of it is still being written.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/ace-music-flash/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>ACE Music V1 Flash: the install steps and five prompts to start with</h1>
+    <p>ACE Music V1 Flash is a free, open-source AI music model from ACE Music. It writes a whole song, sung or instrumental, from a short description and your own lyrics if you have some, and it runs on your own computer. You hear the song while the rest of it is still being written.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Download the installer for your computer from the repo's latest release: the setup <code class="whole">.exe</code> or <code class="whole">.msi</code> for Windows, the <code class="whole">.dmg</code> for a Mac with Apple silicon, the <code class="whole">.AppImage</code>, <code class="whole">.deb</code> or <code class="whole">.rpm</code> for Linux.
+</li>
+<li>Open it. The first launch picks the setup for your graphics card and downloads the models (about 13 GB of disk).
+</li>
+<li>Type a description in Compose, add lyrics if you like, and press Generate.
+</li></ol>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Cost: free. The code is open source (Apache 2.0) and the model weights are under ACE Music's own community licence; read it before you use songs commercially.
+</li>
+<li>What you need: about 13 GB of disk and a graphics card with 8 GB of memory or more (NVIDIA, AMD, Apple silicon; a CPU works, slowly).
+</li>
+<li>Privacy: it runs on your machine, so your prompts and songs stay on it.
+</li>
+<li>Undo: uninstall the app like any other, and delete its model folder to get the disk space back.
+</li></ul>
+</section>
+<section>
+<h2>What it is</h2>
+<p>ACE Music launched V1 Flash on 11 Dec 2026, the local edition of its ACE Music v1 model, which is first on Artificial Analysis's vocal music leaderboard by blind listener votes. Songs run up to 10 minutes, in 30 languages. Before it sings, Flash can write the song as a score (melody and chords as plain text), so you can change a chord and it follows your change. On an 8 GB RTX 5060 laptop the first sound comes in about 12 seconds.</p>
+</section>
+<section>
+<h2>Step 1: Install from a terminal instead (optional)</h2>
+<ul>
+<li>Windows (PowerShell): <code>irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex</code>
+</li>
+<li>Mac (Apple silicon) or Linux: <code>curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh</code>
+</li>
+<li>Then make a song: <code class="whole">acemusic run &quot;your description of the song&quot; -o song.flac</code>, and open <a href="http://127.0.0.1:23765">http://127.0.0.1:23765</a> for the page.
+</li></ul>
+</section>
+<section>
+<h2>Step 2: Try one of the 200 built-in examples</h2>
+<ul>
+<li><code class="whole">acemusic examples</code> lists them; <code class="whole">acemusic run --example 009 -o duet.flac</code> makes one.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these: five prompts to start with (copy and paste)</h2>
+<ul>
+<li><strong>Road-trip rock:</strong> <code>A high-energy country rock song with a twangy electric guitar, a punchy drum kit and a male vocalist, about driving home at sunrise</code>
+</li>
+<li><strong>Lo-fi study beat:</strong> <code>A calm lo-fi hip-hop instrumental with soft piano chords, vinyl crackle and a slow, lazy drum groove, for studying late at night</code>
+</li>
+<li><strong>Birthday song:</strong> <code>A cheerful acoustic pop song with ukulele and hand claps, a warm female vocalist singing happy birthday to a friend called Sam</code>
+</li>
+<li><strong>Film score:</strong> <code>A cinematic orchestral piece that starts with a lone cello, builds with strings and big drums, and ends quietly, about leaving home</code>
+</li>
+<li><strong>Your own lyrics:</strong> <code class="whole">An upbeat synth-pop song with a bright female vocalist</code> and paste your own verse and chorus into Lyrics
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>The first launch downloads the models, so the first song takes a while; the next ones start in seconds.
+</li>
+<li>On a Mac, if it says the app is damaged, move it to Applications and run <code class="whole">xattr -cr &quot;/Applications/ACE Music.app&quot;</code> (the app is not signed by Apple yet).
+</li>
+<li>Under 8 GB of graphics memory it may not run, or only very slowly on the CPU.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>The repo and the installers: <a href="https://github.com/ACE-Music/ACE-Music-V1-Flash">https://github.com/ACE-Music/ACE-Music-V1-Flash</a>
+</li>
+<li>The project page: <a href="https://acemusic.ai/acemusic-v1-flash/">https://acemusic.ai/acemusic-v1-flash/</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="ace-music-flash-guide.pdf" download>ace-music-flash-guide.pdf</a> <span class="muted">324 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
