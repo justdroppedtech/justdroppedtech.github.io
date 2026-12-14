@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icon Design: the install line and seven prompts to try</title>
+  <meta name="description" content="Icon Design is a free, open-source skill for Claude Code, Codex and Cursor that draws, matches and fixes the icons in your app. It is for anyone building an app or a site with an AI coding agent.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/icon-design/">
+  <meta property="og:title" content="Icon Design: the install line and seven prompts to try">
+  <meta property="og:description" content="Icon Design is a free, open-source skill for Claude Code, Codex and Cursor that draws, matches and fixes the icons in your app. It is for anyone building an app or a site with an AI coding agent.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/icon-design/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Icon Design: the install line and seven prompts to try</h1>
+    <p>Icon Design is a free, open-source skill for Claude Code, Codex and Cursor that draws, matches and fixes the icons in your app. It is for anyone building an app or a site with an AI coding agent.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Open a terminal and run: <code class="whole">npx skills add Jaksenc/icon-design -g</code>
+</li>
+<li>Open your agent (Claude Code, Codex or Cursor) in your project.
+</li>
+<li>Ask for an icon in plain English. The skill starts by itself when the request is about icons.
+</li></ol>
+<p>Drop <code class="whole">-g</code> if you only want it in the current project.</p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Cost: free. The skill is open source under the MIT license. Your agent's own plan or usage still applies.
+</li>
+<li>What you need: Node.js for <code class="whole">npx</code>, and one of Claude Code, Codex or Cursor.
+</li>
+<li>Privacy: it runs inside your own agent on your own project, like any other skill.
+</li>
+<li>Undo: remove the icon-design skill or plugin from your agent (its skills folder or its plugin settings).
+</li></ul>
+</section>
+<section>
+<h2>What it is</h2>
+<p>Icon Design is a skill by Jaksen Charles (GitHub: Jaksenc). Before it draws anything it looks at your app's icon package, its icon component and the SVGs around it, and reuses what already exists, so a new icon matches. It knows Lucide, Heroicons, Radix, Material Symbols, SF Symbols, Phosphor and custom SVGs. Starting from nothing, it draws clean strokes (1.25 px on 16 px icons, 1.5 px on 24 px icons). Before it hands an icon back, it checks it next to text at real UI sizes, on a light and a dark background.</p>
+</section>
+<section>
+<h2>Step 1: Other ways to install (optional)</h2>
+<ul>
+<li><strong>Claude Code</strong> (2.1.275 or later), inside Claude Code: <code class="whole">/plugin install icon-design --marketplace Jaksenc/icon-design</code>
+</li>
+<li><strong>Codex:</strong> <code class="whole">codex plugin marketplace add Jaksenc/icon-design</code>, then <code class="whole">codex plugin add icon-design@icon-design</code>
+</li>
+<li><strong>Cursor, no terminal:</strong> Settings, then Plugins, paste the repo link (below) and click Install.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these: seven prompts (copy and paste)</h2>
+<ul>
+<li><strong>Fill a gap in your set:</strong> <code>Add an icon for &quot;export report&quot; that matches the icons this app already uses.</code>
+</li>
+<li><strong>Fix one that looks wrong:</strong> <code>The play icon in our toolbar looks off-center. Find out why and fix it.</code>
+</li>
+<li><strong>Check a whole folder:</strong> <code>Audit the icons in src/icons for dark-mode problems and stroke widths that don't match.</code>
+</li>
+<li><strong>Pick the clearest one:</strong> <code>From the icon library we already use, pick the clearest icon for &quot;share with someone outside the team&quot;.</code>
+</li>
+<li><strong>Draw a small set:</strong> <code class="whole">Draw 16 px and 24 px icons for Home, Search, Settings and Profile.</code>
+</li>
+<li><strong>Make active states:</strong> <code>Make filled versions of the sidebar icons for the selected state, matching the outline weight.</code>
+</li>
+<li><strong>From a sketch:</strong> <code class="whole">Turn this sketch into a clean SVG icon that follows our icon rules.</code> (attach the sketch)
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>It matches what your app already has, so on a new project with no icons it uses its own clean default style.
+</li>
+<li>Ask it to show the icons beside text on light and dark if you want to see the check it ran.
+</li>
+<li>The <code class="whole">npx skills</code> command needs Node.js installed.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>The repo, install options and examples: <a href="https://github.com/Jaksenc/icon-design">https://github.com/Jaksenc/icon-design</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="icon-design-guide.pdf" download>icon-design-guide.pdf</a> <span class="muted">187 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
