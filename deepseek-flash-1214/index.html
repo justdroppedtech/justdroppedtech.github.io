@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek V4.1 Flash computer use: the setup steps for all three</title>
+  <meta name="description" content="DeepSeek V4.1 Flash (version 1214, out 14 Dec 2026) can use your computer for you. It looks at what is on screen in an app, then decides where to click, what to type and when to scroll, and it works in the background where it can. It only controls the apps you approve. Here is how to switch it on in DeepSeek&#39;s own desktop app, in Codex and in Claude Code.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/deepseek-flash-1214/">
+  <meta property="og:title" content="DeepSeek V4.1 Flash computer use: the setup steps for all three">
+  <meta property="og:description" content="DeepSeek V4.1 Flash (version 1214, out 14 Dec 2026) can use your computer for you. It looks at what is on screen in an app, then decides where to click, what to type and when to scroll, and it works in the background where it can. It only controls the apps you approve. Here is how to switch it on in DeepSeek&#39;s own desktop app, in Codex and in Claude Code.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/deepseek-flash-1214/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>DeepSeek V4.1 Flash computer use: the setup steps for all three</h1>
+    <p>DeepSeek V4.1 Flash (version 1214, out 14 Dec 2026) can use your computer for you. It looks at what is on screen in an app, then decides where to click, what to type and when to scroll, and it works in the background where it can. It only controls the apps you approve. Here is how to switch it on in DeepSeek&#39;s own desktop app, in Codex and in Claude Code.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Install the DeepSeek Harness desktop app (DeepSeek's own app, linked at the end).
+</li>
+<li>Open <strong>Plugins</strong> in the sidebar and, under <strong>Built-in plugin settings</strong>, turn on <strong>Computer use</strong>.
+</li>
+<li>Tell the agent what you want in plain words. When it asks for an app, check the app's name and click <strong>Allow</strong>.
+</li></ol>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Works on: macOS 14 or later, and Windows 11 (x64). WSL is not supported.
+</li>
+<li>Model: use <code class="whole">deepseek-flash</code> as the model ID on the DeepSeek Platform. Older models (V4.1-Flash-1017, V4-Pro) are not trained for computer use. Through another provider, check that it serves V4.1-Flash-1214 or later.
+</li>
+<li>Cost: the API price did not change with this update. Codex and Claude Code use your DeepSeek API key (it starts with <code class="whole">sk-</code>, from the DeepSeek Platform).
+</li>
+<li>Safety: it can only control apps you approve. Before you allow an app, check that its terms let you automate the task.
+</li>
+<li>Undo: turn <strong>Computer use</strong> off in Plugins; in Claude Code run <code class="whole">claude mcp remove dsh_cua</code>; in Codex run the setup script again and pick option 9 to restore the default settings.
+</li></ul>
+</section>
+<section>
+<h2>What it is</h2>
+<p>DeepSeek updated V4.1 Flash to version 1214 on 14 Dec 2026, live in its web app, its app and its API, with the same API price. The update focuses on agents and long tasks: parallel tool calls cut the waiting, and computer use is much stronger. In DeepSeek's own demo it takes a photo of a room, builds the room in 3D in Blender, then lays out a poster of it in Photoshop. The model is open source, on Hugging Face and ModelScope.</p>
+</section>
+<section>
+<h2>Step 1: DeepSeek's own app (DeepSeek Harness)</h2>
+<ul>
+<li>Windows: Plugins → Built-in plugin settings → turn on <strong>Computer use</strong>.
+</li>
+<li>Mac: the same, then open the <strong>Computer use</strong> plugin page, click <strong>Request permission</strong> for <strong>Accessibility</strong> and <strong>Screen Recording</strong>, allow the helper in System Settings (drag it into the list if it is not there), and come back until both show <strong>Allowed</strong>.
+</li>
+<li>DeepSeek recommends PTC mode. For tasks that need exact timing or fast input, turn off animations in settings.
+</li>
+<li>An app that needs the real mouse and keyboard: turn on <strong>Allow requests to use the system mouse and keyboard</strong> in the plugin's settings, and the agent asks you first.
+</li></ul>
+</section>
+<section>
+<h2>Step 2: Codex</h2>
+<ul>
+<li>Install Codex (the CLI or the ChatGPT desktop app) and open it once.
+</li>
+<li>Mac or Linux, in a terminal: <code>bash &lt;(curl -fsSL https://cdn.deepseek.com/api-docs/codex-deepseek-setup-en.sh)</code>
+</li>
+<li>Windows, in PowerShell: <code>irm https://cdn.deepseek.com/api-docs/codex-deepseek-setup-en.ps1 | iex</code>
+</li>
+<li>Pick <strong>option 1</strong> (deepseek-flash, with Computer Use and Browser Use on) and paste your API key. Already set it up before? Run the latest script again and pick option 1 to refresh <code class="whole">models.json</code>.
+</li>
+<li>Restart Codex and choose <code class="whole">deepseek-flash</code>. Type <code class="whole">@computer</code> in the message box, press Enter to pick <strong>Computer</strong>, then describe the task.
+</li></ul>
+</section>
+<section>
+<h2>Step 3: Claude Code (with DeepSeek's computer-use add-on)</h2>
+<ul>
+<li>Claude Code has no computer use of its own, so it uses DeepSeek's MCP server, which comes with the DeepSeek Harness app.
+</li>
+<li>In the Harness app: <strong>DeepSeek Harness</strong> menu (Mac) or <strong>Application</strong> menu (Windows) → <strong>Manage dsh Command…</strong> → <strong>Install</strong>.
+</li>
+<li>Check it in a new terminal: Mac <code class="whole">which dsh</code> (note the path, usually <code class="whole">/usr/local/bin/dsh</code>); Windows <code class="whole">dsh --version</code>.
+</li>
+<li>Give the app permissions as in Step 1, then add it to Claude Code.
+</li>
+<li>Windows (Command Prompt): <code>claude mcp add-json dsh_cua &quot;{\&quot;type\&quot;:\&quot;stdio\&quot;,\&quot;command\&quot;:\&quot;cmd\&quot;,\&quot;args\&quot;:[\&quot;/c\&quot;,\&quot;dsh\&quot;,\&quot;--profile\&quot;,\&quot;cua-mcp\&quot;],\&quot;env\&quot;:{\&quot;DSH_CUA_CONSENT\&quot;:\&quot;elicit\&quot;},\&quot;timeout\&quot;:600000,\&quot;alwaysLoad\&quot;:true}&quot;</code>
+</li>
+<li>Mac (put your dsh path in): <code>claude mcp add-json dsh_cua '{&quot;type&quot;:&quot;stdio&quot;,&quot;command&quot;:&quot;/usr/local/bin/dsh&quot;,&quot;args&quot;:[&quot;--profile&quot;,&quot;cua-mcp&quot;],&quot;env&quot;:{&quot;DSH_CUA_CONSENT&quot;:&quot;elicit&quot;},&quot;timeout&quot;:600000,&quot;alwaysLoad&quot;:true}'</code>
+</li>
+<li>Add <code class="whole">--scope user</code> after <code class="whole">add-json</code> to use it in every project. Run <code class="whole">claude mcp list</code> and look for <code class="whole">dsh_cua ✔ Connected</code>.
+</li>
+<li>Leave <code class="whole">DSH_CUA_CONSENT</code> on <code class="whole">elicit</code>, so you approve each app. Set it to <code class="whole">allow</code> only for runs where you want every app request approved automatically.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these (copy and paste)</h2>
+<ul>
+<li><strong>The room, like the demo:</strong> <code>Here is a photo of my living room. Build it as a simple 3D scene in Blender, then make a poster of it in Photoshop.</code>
+</li>
+<li><strong>A tidy folder:</strong> <code>Open my Downloads folder and sort the files into folders by type. Ask me before you delete anything.</code>
+</li>
+<li><strong>A slide from notes:</strong> <code>Open my notes app, take today's meeting notes and turn them into one clean slide in Keynote.</code>
+</li>
+<li><strong>A form from a PDF:</strong> <code>Open the PDF on my desktop and copy the name, date and total into the form open in my browser. Stop before you submit.</code>
+</li>
+<li><strong>A spreadsheet chore:</strong> <code>In the open spreadsheet, fill the Total column for every row and make the header row bold.</code>
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>On Windows a locked screen or a User Account Control prompt stops the agent: unlock the computer or answer the prompt.
+</li>
+<li>Some system apps on macOS and Windows don't support computer use.
+</li>
+<li>Some apps need to be in front, or need the real mouse and keyboard (see Step 1).
+</li>
+<li>DeepSeek says the model rivals open models several times its size, with a gap still left to the leading closed models.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>The launch post: <a href="https://api-docs.deepseek.com/news/news261214/">https://api-docs.deepseek.com/news/news261214/</a>
+</li>
+<li>The computer use guide: <a href="https://api-docs.deepseek.com/guides/computer_use/">https://api-docs.deepseek.com/guides/computer_use/</a>
+</li>
+<li>The Codex setup: <a href="https://api-docs.deepseek.com/quick_start/agent_integrations/codex/">https://api-docs.deepseek.com/quick_start/agent_integrations/codex/</a>
+</li>
+<li>DeepSeek Harness (the desktop app): <a href="https://www.deepseek.com/en/harness/">https://www.deepseek.com/en/harness/</a>
+</li>
+<li>The open model on Hugging Face: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="deepseek-flash-1214-guide.pdf" download>deepseek-flash-1214-guide.pdf</a> <span class="muted">369 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
