@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freefall: the setup steps and eight commands to try</title>
+  <meta name="description" content="Freefall is a free, open-source voice and screen agent for the Mac. You hold a shortcut, say what you want, and it clicks and types in your apps for you. It works with the model you choose: OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, or a model running on your own Mac.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/freefall/">
+  <meta property="og:title" content="Freefall: the setup steps and eight commands to try">
+  <meta property="og:description" content="Freefall is a free, open-source voice and screen agent for the Mac. You hold a shortcut, say what you want, and it clicks and types in your apps for you. It works with the model you choose: OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, or a model running on your own Mac.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/freefall/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Freefall: the setup steps and eight commands to try</h1>
+    <p>Freefall is a free, open-source voice and screen agent for the Mac. You hold a shortcut, say what you want, and it clicks and types in your apps for you. It works with the model you choose: OpenAI, Anthropic (Claude), Google Gemini, OpenRouter, or a model running on your own Mac.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Open Terminal and run the one-line installer (it checks the download's SHA-256 first, no sudo): <code class="whole">curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh</code>
+</li>
+<li>Open Freefall, grant the three permissions it asks for (Screen Recording, Accessibility, Microphone), pick a model and paste its key, or pick <strong>Demo</strong> (no key, no network). It then runs a dry run on your real screen and clicks nothing.
+</li>
+<li>Hold <strong>Control + Space</strong> from any app, say what you want, and let go.
+</li></ol>
+<p>Prefer the app file? Download the DMG from the repo's releases page, drag Freefall to Applications, open it once, then System Settings &gt; Privacy &amp; Security &gt; <strong>Open Anyway</strong> (it is not signed with an Apple Developer ID yet).</p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Cost: the app is free (MIT license). You pay only for the model you plug in. A model running on your own Mac costs nothing. You can also use your ChatGPT plan with no API key, through the Codex CLI you are already signed in to.
+</li>
+<li>What you need: macOS 14 or later on Apple silicon (Intel Macs are not supported). Windows (an MSI, not signed yet) and Linux (an AppImage) are in preview on the releases page.
+</li>
+<li>Privacy: while it runs, it sends your screen, your voice and the text of the app you are using to the model you picked. Private mode shares one app only. Password fields are never read. A local model keeps it all on your Mac.
+</li>
+<li>Safety: it works in Background mode by default, so your pointer stays put. It asks before sending, deleting, paying or entering a password. Press <strong>Esc twice</strong> within a second and everything stops.
+</li>
+<li>Undo: quit Freefall from the menu bar, drag it from Applications to the Bin, and turn off its permissions in System Settings &gt; Privacy &amp; Security.
+</li></ul>
+</section>
+<section>
+<h2>What it is</h2>
+<p>Freefall is by Walid Boulanouar (GitHub: walidboulanouar), made public on 15 Dec 2026 and starred over 12,000 times in under two days. It streams your screen and your voice to the model you pick, starts acting while you are still talking, and hands quick yes-or-no questions to a fast decision model so the big model only plans. Every step passes a safety gate before it reaches your mouse and keyboard. It also runs as an MCP server, so Claude Code, Codex or Cursor can use it.</p>
+</section>
+<section>
+<h2>Step 1: Pick the mode</h2>
+<ul>
+<li><strong>Dry-run:</strong> shows what it would do and clicks nothing. Good for the first day.
+</li>
+<li><strong>Background:</strong> works inside the app while your pointer stays where it is (the default).
+</li>
+<li><strong>Drive:</strong> uses your real mouse and keyboard; move the mouse to take over.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these: eight commands (hold Control + Space and say them)</h2>
+<ul>
+<li><strong>Find someone:</strong> <code class="whole">Find Jev in Directory</code> (the maker's own demo; try a name in your Contacts)
+</li>
+<li><strong>Open an app:</strong> <code class="whole">Open Safari</code>
+</li>
+<li><strong>Open a folder:</strong> <code class="whole">Open the Downloads folder</code>
+</li>
+<li><strong>Read a long page:</strong> <code class="whole">Scroll down</code>, then <code class="whole">a little more</code>
+</li>
+<li><strong>Switch tabs:</strong> <code class="whole">Next tab</code>
+</li>
+<li><strong>Make it bigger:</strong> <code class="whole">Zoom in</code>
+</li>
+<li><strong>Type for you:</strong> <code class="whole">Type &quot;see you at 5, ok&quot;</code>
+</li>
+<li><strong>A real task:</strong> <code class="whole">Start an email to Sam about Friday's meeting</code> (it writes the draft and asks you before it sends)
+</li></ul>
+<p>The short ones (scroll, next tab, zoom, open, type) run instantly with no model call and no key.</p>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>After you grant Screen Recording, quit and reopen Freefall: macOS applies it only to a new launch.
+</li>
+<li>On a Mac with more than one keyboard layout the shortcut is Control + Shift + Space, because Control + Space switches the input language.
+</li>
+<li>Speaking another language? Set <code class="whole">stt_language</code> (for example <code class="whole">fr</code>) in the brain's config file; commands stay English.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>The repo, the installer, the DMG and the full README: <a href="https://github.com/walidboulanouar/freefall">https://github.com/walidboulanouar/freefall</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="freefall-guide.pdf" download>freefall-guide.pdf</a> <span class="muted">324 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
