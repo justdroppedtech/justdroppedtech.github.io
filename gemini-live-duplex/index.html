@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Live Duplex 1: the steps to try it and five things to test</title>
+  <meta name="description" content="Gemini Live Duplex 1 (out 16 Dec 2026) is Google&#39;s first voice model that listens, watches and talks at the same time. You don&#39;t wait for your turn: say &quot;yeah&quot; while it&#39;s speaking and it keeps going, talk over it and it changes direction, and it keeps watching your camera or screen while it speaks. Google ranks it number one on the Artificial Analysis Speech-to-Speech Index. Here is how to try it today in Google AI Studio, and five tests that show what&#39;s new.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/gemini-live-duplex/">
+  <meta property="og:title" content="Gemini Live Duplex 1: the steps to try it and five things to test">
+  <meta property="og:description" content="Gemini Live Duplex 1 (out 16 Dec 2026) is Google&#39;s first voice model that listens, watches and talks at the same time. You don&#39;t wait for your turn: say &quot;yeah&quot; while it&#39;s speaking and it keeps going, talk over it and it changes direction, and it keeps watching your camera or screen while it speaks. Google ranks it number one on the Artificial Analysis Speech-to-Speech Index. Here is how to try it today in Google AI Studio, and five tests that show what&#39;s new.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/gemini-live-duplex/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Gemini Live Duplex 1: the steps to try it and five things to test</h1>
+    <p>Gemini Live Duplex 1 (out 16 Dec 2026) is Google&#39;s first voice model that listens, watches and talks at the same time. You don&#39;t wait for your turn: say &quot;yeah&quot; while it&#39;s speaking and it keeps going, talk over it and it changes direction, and it keeps watching your camera or screen while it speaks. Google ranks it number one on the Artificial Analysis Speech-to-Speech Index. Here is how to try it today in Google AI Studio, and five tests that show what&#39;s new.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Open Google AI Studio in a desktop browser and sign in with your Google account.
+</li>
+<li>Open the Live page with Gemini Live Duplex 1 picked (the &quot;Try Duplex 1 in AI Studio&quot; link at the end goes straight there).
+</li>
+<li>Allow the microphone, and the camera or screen share when you want it to see. Then just talk.
+</li></ol>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Where: Google AI Studio, in the browser. The model is <code class="whole">gemini-live-duplex-1</code>, on the Live Interactions API, on both the Free and Paid tiers.
+</li>
+<li>Language: Duplex 1 is mostly tuned for English. For 70+ languages, Google points to Gemini Live 1 instead.
+</li>
+<li>On your phone: the Gemini app's Gemini Live is getting Gemini Live 1, rolling out now. Duplex 1 itself is in AI Studio and the API.
+</li>
+<li>Use headphones, or a laptop with echo cancellation: without it, the model's own voice can leak into your mic and count as you talking.
+</li>
+<li>Privacy: it listens and watches the whole time the call is on, people near you included. End the call when you're done; Google says not to use it for always-on apps.
+</li></ul>
+</section>
+<section>
+<h2>Step 1: open it in AI Studio</h2>
+<ul>
+<li>Go to Google AI Studio and sign in. Open <strong>Live</strong>, and pick <strong>Gemini Live Duplex 1</strong> as the model (or use the direct link at the end).
+</li>
+<li>Click the microphone and allow it in the browser. Turn on the camera, or share your screen, when you want it to see.
+</li>
+<li>Talk the way you would to a friend: no need to wait for a pause. End the call when you're done.
+</li></ul>
+</section>
+<section>
+<h2>What it is</h2>
+<p>Most voice AI works like a walkie-talkie: you finish, it waits for silence, then it answers, and a quick &quot;yeah&quot; from you makes it stop mid-sentence. Duplex 1 runs your voice, your video and its own voice on one shared timeline. So it gives small cues like &quot;mm-hmm&quot; while you think out loud, jumps in to catch a mistake, lets you cut in to steer, and keeps looking at your camera or screen (one frame a second) while it talks. Every audio stream it makes carries Google's SynthID watermark.</p>
+</section>
+<section class="card">
+<h2>Try these (five things to test)</h2>
+<ol>
+<li><strong>The orange test (Google's own demo):</strong> put a piece of fruit in front of the camera and call it the wrong thing, like &quot;this bright red apple&quot; for an orange. See whether it corrects you before you finish.
+</li>
+<li><strong>Say &quot;yeah&quot; mid-answer:</strong> ask it to explain something long, then drop in &quot;yeah&quot;, &quot;uh-huh&quot;, &quot;got it&quot; while it talks. It should keep going instead of stopping.
+</li>
+<li><strong>Talk over it:</strong> halfway through its answer, cut in with &quot;wait, actually, make it shorter&quot; and see how fast it changes direction.
+</li>
+<li><strong>Pressure-test a pitch:</strong> say your idea out loud, messy and half-finished, and ask it to push back as you go: <code>Be my sharp brainstorming partner. Interrupt me when something doesn't add up.</code>
+</li>
+<li><strong>Share your screen:</strong> open a slide, a design or a spreadsheet, share the screen and ask for live feedback while you scroll: <code class="whole">Watch my screen and tell me what you'd change as I go.</code>
+</li></ol>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>A noisy room can trigger false cut-ins: the voice detection's sensitivity can't be changed yet.
+</li>
+<li>It sees about one frame a second, so hold things still for a moment when you show them.
+</li>
+<li>Long calls reconnect now and then (a session leg lasts up to 60 minutes).
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>Google's launch post: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/</a>
+</li>
+<li>Try Duplex 1 in AI Studio: <a href="https://aistudio.google.com/live?model=gemini-live-duplex-1">https://aistudio.google.com/live?model=gemini-live-duplex-1</a>
+</li>
+<li>The full-duplex guide (for builders): <a href="https://aistudio.google.com/docs/live-api/duplex">https://aistudio.google.com/docs/live-api/duplex</a>
+</li>
+<li>The Live API overview: <a href="https://aistudio.google.com/docs/live-api">https://aistudio.google.com/docs/live-api</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="gemini-live-duplex-guide.pdf" download>gemini-live-duplex-guide.pdf</a> <span class="muted">282 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
