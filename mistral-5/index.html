@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mistral 5 Flash and Nano: where to try them, and five prompts for your first 3D scene</title>
+  <meta name="description" content="Mistral 5 Flash and Mistral 5 Nano came out on 17 Dec 2026, in preview. Mistral says they turn simple ideas into rich 3D worlds by writing the code for them (the shaders, the lighting, the animation and the shapes), and that they can look at their own renders and fix their work step by step. The ship, Notre Dame, the wind farm and Paris in the reel are Mistral&#39;s own demos, made with Mistral 5 Flash.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/mistral-5/">
+  <meta property="og:title" content="Mistral 5 Flash and Nano: where to try them, and five prompts for your first 3D scene">
+  <meta property="og:description" content="Mistral 5 Flash and Mistral 5 Nano came out on 17 Dec 2026, in preview. Mistral says they turn simple ideas into rich 3D worlds by writing the code for them (the shaders, the lighting, the animation and the shapes), and that they can look at their own renders and fix their work step by step. The ship, Notre Dame, the wind farm and Paris in the reel are Mistral&#39;s own demos, made with Mistral 5 Flash.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/mistral-5/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Mistral 5 Flash and Nano: where to try them, and five prompts for your first 3D scene</h1>
+    <p>Mistral 5 Flash and Mistral 5 Nano came out on 17 Dec 2026, in preview. Mistral says they turn simple ideas into rich 3D worlds by writing the code for them (the shaders, the lighting, the animation and the shapes), and that they can look at their own renders and fix their work step by step. The ship, Notre Dame, the wind farm and Paris in the reel are Mistral&#39;s own demos, made with Mistral 5 Flash.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Open Mistral Studio's playground (sign in with a free account) and pick <strong>Mistral 5 Flash</strong> (model ID <code class="whole">mistral-5-flash</code>).
+</li>
+<li>Paste the first prompt from &quot;Try these&quot; below.
+</li>
+<li>Save the reply as <code class="whole">scene.html</code> and open it in your browser. Ask for a fix in the same chat whenever something looks wrong.
+</li></ol>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Where else: OpenRouter (<code class="whole">mistralai/mistral-5-flash</code> and <code class="whole">mistralai/mistral-5-nano</code>), and Mistral Vibe for every paid Vibe user. The open weights are on Hugging Face (NemoChonk-Flash-422B-A24B-Preview and NemoChonk-Nano-95B-A7B-Preview).
+</li>
+<li>Cost on Mistral's own API, per million tokens: Flash $0.21 in and $0.60 out, Nano $0.105 in and $0.30 out (preview prices, from the launch post). OpenRouter sets its own prices.
+</li>
+<li>Running it yourself: Nano needs a single NVIDIA Hopper GPU (a data-centre card), Flash far more. For most people the API or the playground is the way in.
+</li>
+<li>Licence: the Mistral Ecosystem Open-Weight 5 licence, a modified MIT licence. Free to use unless you make a lot of money from it (model hosts and big companies).
+</li>
+<li>Undo: nothing is installed. Delete the API key in Mistral Studio if you made one.
+</li></ul>
+</section>
+<section>
+<h2>What it is</h2>
+<p>Mistral 5 Flash is a 422B model (24B active) and Mistral 5 Nano a 95B model (7B active), made with NVIDIA. Flash has a 1M-token context window. Both are previews, and Mistral says more improvement is coming.</p>
+</section>
+<section>
+<h2>Step 1: Your first scene</h2>
+<ul>
+<li>In the playground, paste a prompt from the list below and send it.
+</li>
+<li>Copy the whole reply into a text file, save it as <code class="whole">scene.html</code> and double-click it to open it in your browser.
+</li>
+<li>Something off? Tell it what you see (&quot;the water is flat&quot;, &quot;the ship floats above the sea&quot;) and ask for the whole file again.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these (copy and paste)</h2>
+<ul>
+<li><strong>A ship at sea:</strong> <code>Write one HTML file with three.js that shows a tall sailing ship on a turquoise sea near a green island, with soft clouds, moving water and a slow camera circling the ship.</code>
+</li>
+<li><strong>Light through glass:</strong> <code>Write one HTML file with three.js: the inside of a stone cathedral with coloured light pouring through a round window onto the floor, with dust in the light beams.</code>
+</li>
+<li><strong>A wind farm:</strong> <code>Write one HTML file with three.js that shows three offshore wind turbines turning in a grey sea at sunset, with waves and a camera that flies slowly past them.</code>
+</li>
+<li><strong>A city at night:</strong> <code>Write one HTML file with three.js that shows a tower lit gold at night by a river, with fireworks bursting above it and their reflections in the water.</code>
+</li>
+<li><strong>Your own room:</strong> <code>Write one HTML file with three.js of a cosy room with a desk, a lamp, a plant and a window at dusk. Let me look around with the mouse.</code>
+</li>
+<li><strong>Then fix it:</strong> <code>Look at what this scene draws and fix what looks wrong: the light, the scale and anything that looks blocky.</code>
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>These are preview models: answers can change as Mistral updates them.
+</li>
+<li>A long scene can be cut off. Ask it to &quot;continue the file&quot; or to keep it to one file under 400 lines.
+</li>
+<li>Mistral's demos were made with its own setup, where the model checks its own renders. In a plain chat you are the one who looks and asks for the fix.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>Launch post: <a href="https://mistral.ai/news/mistral-5/">https://mistral.ai/news/mistral-5/</a>
+</li>
+<li>Mistral Studio: <a href="https://console.mistral.ai">https://console.mistral.ai</a>
+</li>
+<li>Model pages: <a href="https://docs.mistral.ai/models/mistral-5-flash">https://docs.mistral.ai/models/mistral-5-flash</a> and <a href="https://docs.mistral.ai/models/mistral-5-nano">https://docs.mistral.ai/models/mistral-5-nano</a>
+</li>
+<li>Hugging Face: <a href="https://huggingface.co/mistralai">https://huggingface.co/mistralai</a>
+</li>
+<li>OpenRouter: <a href="https://openrouter.ai/mistralai/mistral-5-flash">https://openrouter.ai/mistralai/mistral-5-flash</a>
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="mistral-5-guide.pdf" download>mistral-5-guide.pdf</a> <span class="muted">298 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
