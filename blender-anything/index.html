@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blender Anything: the install steps, and how to film your room well</title>
+  <meta name="description" content="Here&#39;s everything from the reel.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/blender-anything/">
+  <meta property="og:title" content="Blender Anything: the install steps, and how to film your room well">
+  <meta property="og:description" content="Here&#39;s everything from the reel.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/blender-anything/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Blender Anything: the install steps, and how to film your room well</h1>
+    <p>Here&#39;s everything from the reel.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section>
+<h2>What it is</h2>
+<p>Blender Anything is a free, open-source plugin (MIT) for Claude Code by TiElixir on GitHub. You give your agent a phone video of a real place. It works out where the camera was, measures the scene, rebuilds it in Blender at real size, matches the light, and tells you which parts it measured and which it guessed. This guide is for anyone with Claude Code and a computer that runs Blender.</p>
+</section>
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Install Blender 5, ffmpeg and Python 3.10 or newer.
+</li>
+<li>In Claude Code, run these two lines:
+</li></ol>
+<p>   <code class="whole">/plugin marketplace add TiElixir/blender-anything</code></p>
+<p>   <code class="whole">/plugin install blender-anything@blender-anything</code></p>
+<ol>
+<li>Ask for your room, for example:
+</li></ol>
+<p>   <code>Rebuild this room in Blender from living-room.mp4. The floor tiles are 60 cm.</code></p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Cost: the plugin is free (MIT). Claude Code runs on your own Claude plan, and a detailed room can take an hour or more of agent work.
+</li>
+<li>Tried with: only Claude Code so far, with Claude Opus 5.5. Other agents that read SKILL.md folders can use skills/blender-anything.
+</li>
+<li>Privacy: the scripts run on your computer, but your agent sees the frames it looks at, so its provider's privacy terms apply.
+</li>
+<li>Python: your agent installs what it needs into a .venv folder inside your project, and leaves your other Python installs alone.
+</li></ul>
+</section>
+<section>
+<h2>Step 1: Film it well</h2>
+<ul>
+<li>Walk, don't just turn. Depth comes from seeing a thing from two places.
+</li>
+<li>Move slowly, and keep the lights on. Blurred frames cannot be measured.
+</li>
+<li>Overlap. Each part of the room should stay in view for a few seconds.
+</li>
+<li>Include the floor, and something of known size (a tile, a brick, a door).
+</li>
+<li>Finish where you started.
+</li></ul>
+</section>
+<section>
+<h2>Step 2: Give it what helps</h2>
+<ul>
+<li>The phone video (required).
+</li>
+<li>One known size (recommended). Without it, sizes are only relative.
+</li>
+<li>A robot vacuum's floor plan (optional): a screenshot of the map in its app, as a second check on the walls and scale.
+</li>
+<li>A phone LiDAR scan (optional): a PLY export is best; OBJ and LAS work too.
+</li></ul>
+</section>
+<section class="card">
+<h2>Try these</h2>
+<ul>
+<li><strong>A sample first:</strong> <code>Rebuild examples/courtyard/clip.mp4 in Blender. The paving slabs are 80 by 50 cm.</code> (clone the repo first)
+</li>
+<li><strong>Your room:</strong> <code class="whole">Rebuild this room in Blender from room.mp4. The floor tiles are 60 cm.</code>
+</li>
+<li><strong>With the vacuum map:</strong> <code>Rebuild this room from room.mp4. floorplan.jpg is my robot vacuum's map.</code>
+</li>
+<li><strong>With a scan:</strong> <code class="whole">Rebuild this room from room.mp4. room.ply is a LiDAR scan of it.</code>
+</li>
+<li><strong>A shop front or a street:</strong> <code>Rebuild this shop front from shop.mp4. The door is &lt;its height in cm&gt; tall.</code>
+</li>
+<li><strong>Ask for the evidence:</strong> <code>List every object as measured, estimated or guessed, with the error in centimetres.</code>
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>It is not one click. The agent marks points, reads error reports and goes round several times.
+</li>
+<li>Works well on rooms, shops, facades, streets, courtyards, furniture and boxy objects. Works badly on trees, terrain, water, crowds, mirrors and glass walls.
+</li>
+<li>Cloth folds, small clutter and patterns are made to look like the original, not copied. Anything the video never shows is a guess, and is labelled as one.
+</li>
+<li>Film kindly: film places you are allowed to film, and ask before sharing a model of someone else's home.
+</li>
+<li>Undo: in Claude Code, <code class="whole">/plugin uninstall blender-anything@blender-anything</code>, and delete the project's .venv folder.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>The repo: github.com/TiElixir/blender-anything
+</li>
+<li>Blender: blender.org/download
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="blender-anything-guide.pdf" download>blender-anything-guide.pdf</a> <span class="muted">332 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
