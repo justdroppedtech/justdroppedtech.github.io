@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude 3D Builds: the two prompts Anthropic shared, and how to start</title>
+  <meta name="description" content="Here&#39;s everything from the reel.">
+  <!-- what a link preview shows (Instagram DMs, WhatsApp, …): the title, the intro and the reel's cover -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://justdroppedtech.github.io/claude-3d-builds/">
+  <meta property="og:title" content="Claude 3D Builds: the two prompts Anthropic shared, and how to start">
+  <meta property="og:description" content="Here&#39;s everything from the reel.">
+  <meta property="og:image" content="https://justdroppedtech.github.io/claude-3d-builds/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .art { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin: 20px 0 8px; }
+    .guide section { margin: 28px 0; }
+    .guide section.card { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 4px 18px 10px; }
+    .guide h2 { margin-top: 12px; }
+    .guide ol, .guide ul { padding-left: 22px; } .guide li { margin: 6px 0; } .guide li::marker { color: var(--accent); font-weight: 700; }
+    .guide aside { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 12px 0; color: var(--muted); }
+    .guide code { font: 0.86em ui-monospace, Consolas, monospace; font-variant-ligatures: none; background: rgba(127,127,127,.12);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+    .guide pre { background: rgba(127,127,127,.12); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0 16px;
+      white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .guide pre code { background: none; padding: 0; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="handle" href="https://www.instagram.com/justdroppedtech/">@justdroppedtech</a>
+    <h1>Claude 3D Builds: the two prompts Anthropic shared, and how to start</h1>
+    <p>Here&#39;s everything from the reel.</p>
+    <img class="art" src="cover.jpg" alt="">
+    <div class="guide">
+<section>
+<h2>What it is</h2>
+<p>Claude 3D Builds is a new kind of artifact in Claude for designing physical objects. You describe what you want (or share a photo, a sketch or a CAD file), Claude builds a 3D model, you refine it in the chat, test it in a physics simulation, and then export files to 3D print it or build it another way. You don't need any CAD (computer-aided design) experience. It launched on 21 December 2026, in beta.</p>
+</section>
+<section>
+<h2>Before you start</h2>
+<ul>
+<li>Plans: in beta on the paid Pro, Max and Ultra plans.
+</li>
+<li>Where: best on the web or in Claude Desktop; it also works in Claude for iOS and Android (on iPhone, iPad and Safari you need iOS or Safari 26.2 or later).
+</li>
+<li>Turn on code execution and file creation: Settings &gt; Capabilities (&quot;Create and edit files&quot; in the newer layout).
+</li>
+<li>Usage: designs count toward your plan's usage limits, and each design uses more than a typical chat. A first design usually takes several minutes.
+</li></ul>
+</section>
+<section class="card">
+<h2>Quick start</h2>
+<ol>
+<li>Open a new chat and ask Claude to use 3D Builds, then describe what you want to make. Or, on the web or in Claude Desktop, hover over Your library or Artifacts, click &quot;+&quot;, and choose &quot;3D Builds&quot; (it may be under &quot;More&quot;).
+</li>
+<li>Say what it is for, any sizes it has to fit, and how you plan to make it (3D printer, saw and drill, cardboard). You can attach a photo or a sketch.
+</li>
+<li>Answer any questions Claude asks, such as which printer or tools you have.
+</li></ol>
+</section>
+<section class="card">
+<h2>Try these: the two prompts Anthropic shared, and four more like them</h2>
+<ul>
+<li><strong>The winged unicorn (Anthropic's):</strong> <code>Use 3D Builds to make a winged unicorn that walks and flaps its wings when I push it. Show off the gears, skip the motors, and make sure I can print it on a home 3D printer.</code>
+</li>
+<li><strong>The low bookshelf (Anthropic's):</strong> <code>Use 3D Builds to design a low bookshelf with two shelves that fits under my window, 48 inches wide and 28 inches tall. I have a saw and a drill, and I want to use wood from the hardware store. Include a shopping list and assembly steps.</code>
+</li>
+<li><strong>A headphone hook (from the Help Center):</strong> <code>Use 3D Builds to design a headphone hook that clips onto a 25 mm desk. I'll print it in PLA.</code>
+</li>
+<li><strong>A birdhouse like your home:</strong> <code>Use 3D Builds to design a birdhouse that looks like my house (photo attached). I'll print it on a home 3D printer.</code>
+</li>
+<li><strong>A bunny clothes hanger:</strong> <code>Use 3D Builds to design a bunny-shaped clothes hanger, and let me tug on a coat to test it.</code>
+</li>
+<li><strong>Cardboard, no printer:</strong> <code>Use 3D Builds to design a desk organiser I can make from cardboard. I don't have a 3D printer, so give me printable templates to cut out with scissors.</code>
+</li></ul>
+<p>The first two are word for word from Anthropic's article; the last three use the article's own example ideas.</p>
+</section>
+<section>
+<h2>Step 1: Change it</h2>
+<ul>
+<li>Ask in the chat, or click &quot;Change&quot;, click or circle the spot, and say what to change.
+</li>
+<li>Exact sizes: open Parts, choose a part, type a new value. &quot;Measure&quot; checks a distance; &quot;Section&quot; or &quot;Explode&quot; shows the inside.
+</li>
+<li>Made a mistake? Click the version number at the top (such as v3), pick a version and &quot;Restore this version&quot;.
+</li></ul>
+</section>
+<section>
+<h2>Step 2: Try it</h2>
+<ul>
+<li>&quot;Try it&quot; lets you push, tug and play with the design in a scene with simulated physics.
+</li>
+<li>Ask in the chat for a stress test: an estimate of where a part might bend or break under a load. It is only an estimate: test anything that holds weight or affects safety in real life too.
+</li></ul>
+</section>
+<section>
+<h2>Step 3: Build it</h2>
+<ul>
+<li>Open &quot;Build it&quot; for the parts and the steps. No steps shown? Ask for them in the chat.
+</li>
+<li>To 3D print: in Build it choose your printer, click &quot;Download 3MF&quot;, open it in your slicer, check the settings and turn on supports if needed.
+</li>
+<li>Other files: Share &gt; Export. STL (most 3D programs, shape only), 3MF (3D printing with colours and print settings), STEP (other CAD programs).
+</li>
+<li>No 3D printer? Ask for printable templates you can cut out with scissors, for cardboard.
+</li></ul>
+</section>
+<section>
+<h2>Gotchas</h2>
+<ul>
+<li>Claude declines weapons and copyrighted characters.
+</li>
+<li>Large designs can be slow or fail to open, especially on phones.
+</li>
+<li>Buttons are in English, but you can chat in other languages.
+</li>
+<li>Turn it off: 3D Builds needs code execution and file creation; switch that off in Settings &gt; Capabilities to stop it making files.
+</li>
+<li>Undo: any change can be taken back. Click the version number at the top (such as v3), choose an earlier version and click &quot;Restore this version&quot;. Edited by hand? Click &quot;Update&quot; so the Build it steps catch up.
+</li></ul>
+</section>
+<section>
+<h2>Links</h2>
+<ul>
+<li>Anthropic's article: claude.com/resources/articles/claude-3d-builds
+</li>
+<li>Help Center: support.claude.com/en/articles/19151300
+</li></ul>
+</section>
+    </div>
+    <h2>Save it</h2>
+    <ul>
+      <li><a href="claude-3d-builds-guide.pdf" download>claude-3d-builds-guide.pdf</a> <span class="muted">355 KB</span></li>
+    </ul>
+    <footer class="muted">
+      <a href="/">Home</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>
